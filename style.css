@@ -16,3 +16,7 @@ Text Domain: altigen-digital
  * duplicate CSS rules. Homepage-specific styles are loaded conditionally from
  * css/homepage.css via functions.php.
  */
+
+ .hello{
+    color: red;
+ }
