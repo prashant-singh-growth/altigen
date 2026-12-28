@@ -1,0 +1,18 @@
+/*
+Theme Name: Altigen Digital
+Theme URI: https://altigen.com/
+Author: Altigen
+Author URI: https://altigen.com/
+Description: A custom-built WordPress theme for the Altigen website.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+Text Domain: altigen-digital
+*/
+
+/*
+ * Header and footer styles are loaded from css/header-footer.css to avoid
+ * duplicate CSS rules. Homepage-specific styles are loaded conditionally from
+ * css/homepage.css via functions.php.
+ */

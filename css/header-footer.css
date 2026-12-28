@@ -1,0 +1,377 @@
+/* Altigen Digital — Global Header & Footer Styles */
+
+body {
+	margin: 0;
+}
+
+a {
+	color: #006EE3;
+}
+
+a:hover {
+	color: #0050A8;
+}
+
+summary::-webkit-details-marker {
+	display: none;
+}
+
+.site-shell {
+	position: relative;
+	font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+	color: rgb(15, 23, 42);
+	background: rgb(255, 255, 255);
+	line-height: 1.55;
+}
+
+/* Header */
+.site-header {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 40;
+	background: linear-gradient(rgba(3, 14, 34, 0.85) 0%, rgba(3, 14, 34, 0) 100%);
+}
+
+
+
+.site-header__utility-wrap {
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.site-header__utility-nav {
+	max-width: 1240px;
+	margin: 0 auto;
+	padding: 4px 24px;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 4px 22px;
+	font-size: 13px;
+}
+
+.site-header__utility-nav a {
+	color: rgb(203, 213, 225);
+	text-decoration: none;
+	padding: 6px 0;
+	font-weight: 500;
+}
+
+.site-header__main {
+	max-width: 1240px;
+	margin: 0 auto;
+	padding: 12px 24px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.site-header__brand {
+	display: flex;
+	align-items: center;
+}
+
+.site-header__logo {
+	height: 72px;
+	width: auto;
+	display: block;
+}
+
+/* Desktop navigation */
+.nav-main {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 28px;
+	font-size: 15px;
+	font-weight: 500;
+}
+
+.nav-main__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 28px;
+}
+
+.nav-main__list a,
+.nav-main__link {
+	color: rgb(255, 255, 255);
+	text-decoration: none;
+	padding: 10px 0;
+}
+
+.nav-main__cta {
+	background: rgb(54, 184, 233);
+	color: rgb(5, 28, 61);
+	text-decoration: none;
+	padding: 12px 20px;
+	border-radius: 8px;
+	font-weight: 700;
+}
+
+.nav-main__cta:hover {
+	color: rgb(5, 28, 61);
+}
+
+.nav-dropdown {
+	position: relative;
+}
+
+.nav-dropdown__trigger {
+	list-style: none;
+	cursor: pointer;
+	padding: 10px 0;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: rgb(255, 255, 255);
+}
+
+.nav-dropdown__panel {
+	position: absolute;
+	top: 100%;
+	left: -12px;
+	z-index: 50;
+	min-width: 300px;
+	background: rgb(255, 255, 255);
+	border: 1px solid rgb(226, 232, 240);
+	border-radius: 12px;
+	box-shadow: rgba(5, 28, 61, 0.14) 0 16px 40px;
+	padding: 8px;
+	display: flex;
+	flex-direction: column;
+}
+
+.nav-dropdown__item {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 10px 12px;
+	border-radius: 8px;
+	text-decoration: none;
+	color: rgb(5, 28, 61);
+	background: transparent;
+}
+
+.nav-dropdown__title {
+	font-weight: 600;
+	font-size: 15px;
+}
+
+.nav-dropdown__desc {
+	font-size: 13px;
+	color: rgb(71, 85, 105);
+	font-weight: 400;
+}
+
+.nav-dropdown__footer-link {
+	margin-top: 4px;
+	border-top: 1px solid rgb(226, 232, 240);
+	padding: 12px;
+	text-decoration: none;
+	color: rgb(0, 110, 227);
+	font-weight: 600;
+	font-size: 14px;
+}
+
+/* Mobile navigation */
+.nav-burger {
+	display: none;
+	position: relative;
+}
+
+.nav-burger__toggle {
+	list-style: none;
+	cursor: pointer;
+	padding: 10px;
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	border-radius: 8px;
+	color: rgb(255, 255, 255);
+	display: flex;
+}
+
+.nav-burger__panel {
+	position: absolute;
+	right: 0;
+	top: calc(100% + 8px);
+	z-index: 60;
+	width: min(86vw, 320px);
+	max-height: 75vh;
+	overflow-y: auto;
+	background: rgb(255, 255, 255);
+	border-radius: 14px;
+	box-shadow: rgba(3, 14, 34, 0.35) 0 20px 50px;
+	padding: 8px;
+}
+
+.nav-burger__link {
+	display: block;
+	padding: 10px 12px;
+	border-radius: 8px;
+	text-decoration: none;
+	color: rgb(5, 28, 61);
+	font-weight: 600;
+	font-size: 16px;
+}
+
+.nav-burger__divider {
+	border-width: 1px 0 0;
+	border-style: solid none none;
+	border-color: rgb(226, 232, 240) currentcolor currentcolor;
+	border-image: none;
+	margin: 6px 0;
+}
+
+.nav-burger__cta {
+	display: block;
+	margin: 8px 4px 4px;
+	text-align: center;
+	background: rgb(54, 184, 233);
+	color: rgb(5, 28, 61);
+	text-decoration: none;
+	padding: 13px;
+	border-radius: 8px;
+	font-weight: 700;
+}
+
+/* Footer */
+.site-footer {
+	background: rgb(3, 14, 34);
+	color: rgb(203, 213, 225);
+}
+
+.site-footer__inner {
+	max-width: 1240px;
+	margin: 0 auto;
+	padding: 64px 24px 28px;
+}
+
+.site-footer__grid {
+	display: grid;
+	grid-template-columns: minmax(220px, 1.3fr) repeat(auto-fit, minmax(170px, 1fr));
+	gap: 32px;
+}
+
+.site-footer__logo {
+	height: 56px;
+	width: auto;
+	display: block;
+}
+
+.site-footer__tagline {
+	margin: 16px 0 6px;
+	font-size: 18px;
+	font-weight: 700;
+	color: rgb(255, 255, 255);
+}
+
+.site-footer__address {
+	margin: 0 0 14px;
+	font-size: 14px;
+}
+
+.site-footer__contact {
+	margin: 0;
+	font-size: 14px;
+}
+
+.site-footer__phone {
+	color: rgb(255, 255, 255);
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.site-footer__email {
+	color: rgb(203, 213, 225);
+}
+
+.site-footer__social {
+	margin: 14px 0 0;
+	display: flex;
+	gap: 14px;
+	font-size: 14px;
+}
+
+.site-footer__social a {
+	color: rgb(255, 255, 255);
+}
+
+.site-footer__heading {
+	margin: 0 0 14px;
+	font-size: 14px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: rgb(54, 184, 233);
+}
+
+.site-footer__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	font-size: 15px;
+}
+
+.site-footer__list li {
+	margin: 0 0 9px;
+}
+
+.site-footer__list a {
+	color: rgb(203, 213, 225);
+	text-decoration: none;
+}
+
+.site-footer__bottom {
+	margin-top: 44px;
+	padding-top: 20px;
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 12px 24px;
+	font-size: 13px;
+}
+
+.site-footer__copyright {
+	margin: 0;
+}
+
+.site-footer__legal {
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 18px;
+}
+
+.site-footer__legal a {
+	color: rgb(203, 213, 225);
+}
+
+@media (max-width: 782px) {
+	.admin-bar .site-header {
+		top: 46px;
+	}
+}
+
+@media (max-width: 820px) {
+	.nav-main {
+		display: none !important;
+	}
+
+	.nav-burger {
+		display: block !important;
+	}
+}
+@media (max-width: 550px) {
+.site-footer__grid {
+	display: grid;
+	grid-template-columns:  1fr;
+	gap: 32px;
+}
+}
