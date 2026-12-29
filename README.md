@@ -36,23 +36,24 @@ altigen-digital/
 └── README.md
 ```
 
-## Required Media Assets
+## Media Assets
 
-The source `index.html` references 11 files in `media/` that were not present in the starter folder. Add the original files at these locations inside `altigen-digital/` so all imagery and videos render:
+All homepage media files use descriptive, SEO-friendly filenames inside `altigen-digital/assets/`:
 
 ### Videos (`assets/videos/`)
-- `9c3d594acfef69f4fe83c20e44b013df.mp4` — Hero background video
-- `a2b6871b946b0f559ff516fee506154c.mp4` — "Our story" 90-second film
+- `hero-customer-engagement-background.mp4` — Hero background video
+- `altigen-our-story.mp4` — "Our story" 90-second film
+- `altigen-our-story.en.vtt` — English WebVTT captions for the "Our story" film
 
 ### Images (`assets/images/`)
-- `8152da7ccd7e8bc295827c6c265ede93.jpg` — Hero video poster
-- `160f07d0a855e03c1db98d4da3893d6c.jpg` — "Our story" video poster
-- `967937b9587d7e62155534fd30b587a9.jpg` — "Your path" section background
-- `7e3fd9d4446ac61c880ca257a8e2338f.jpg` — Schools card image
-- `5541824bcca55fe009270baaa1c53452.jpg` — Banks & Credit Unions card image
-- `24df7db179f4203db109b068bee9fd49.jpg` — Enterprise card image
-- `9f0834b10340347cb1bc9795ce78f676.jpg` — Government card image
-- `df582f5da748b2c159289d92f726bf5e.jpg` — Customer story image (First Resource Bank)
+- `hero-background-poster.jpg` — Hero video poster
+- `altigen-our-story-poster.jpg` — "Our story" video poster
+- `ai-voice-flow-background.jpg` — "Your path" section background
+- `industry-schools.jpg` — Schools card image
+- `industry-banks-credit-unions.jpg` — Banks & Credit Unions card image
+- `industry-enterprise.jpg` — Enterprise card image
+- `industry-government.jpg` — Government card image
+- `customer-story-first-resource-bank.jpg` — Customer story image (First Resource Bank)
 
 ### Logo Note
 - `assets/images/logo.webp` is the unmodified source logo (dark text on transparent background).

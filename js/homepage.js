@@ -18,18 +18,26 @@
 		var pauseIcon = toggleBtn.querySelector('.hero__icon-pause');
 		var playIcon = toggleBtn.querySelector('.hero__icon-play');
 
+		function setIconHidden(icon, shouldHide) {
+			if (!icon) {
+				return;
+			}
+			if (shouldHide) {
+				icon.setAttribute('hidden', '');
+			} else {
+				icon.removeAttribute('hidden');
+			}
+		}
+
 		function updateButtonState() {
 			var isPaused = video.paused;
+			toggleBtn.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
 			toggleBtn.setAttribute(
 				'aria-label',
 				isPaused ? 'Play background video' : 'Pause background video'
 			);
-			if (pauseIcon) {
-				pauseIcon.hidden = isPaused;
-			}
-			if (playIcon) {
-				playIcon.hidden = !isPaused;
-			}
+			setIconHidden(pauseIcon, isPaused);
+			setIconHidden(playIcon, !isPaused);
 		}
 
 		if (

@@ -12,25 +12,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 
-<main id="main" class="site-main">
-	<section class="hero">
+<main id="main" class="site-main" tabindex="-1">
+	<section class="hero" aria-labelledby="hero-title">
 		<video
 			class="hero__video"
 			data-hero="1"
-			src="<?php echo esc_url( altigen_digital_asset_url( 'assets/videos/9c3d594acfef69f4fe83c20e44b013df.mp4' ) ); ?>"
-			poster="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/8152da7ccd7e8bc295827c6c265ede93.jpg' ) ); ?>"
+			src="<?php echo esc_url( altigen_digital_asset_url( 'assets/videos/hero-customer-engagement-background.mp4' ) ); ?>"
+			poster="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/hero-background-poster.jpg' ) ); ?>"
 			autoplay
 			muted
 			loop
 			playsinline
+			tabindex="-1"
 			aria-hidden="true"
 		></video>
-		<div class="hero__overlay-side"></div>
-		<div class="hero__overlay-bottom"></div>
+		<div class="hero__overlay-side" aria-hidden="true"></div>
+		<div class="hero__overlay-bottom" aria-hidden="true"></div>
 
 		<div class="hero__inner">
 			<p class="hero__eyebrow rise"><?php esc_html_e( 'AI customer engagement · thirty years of customer experience', 'altigen-digital' ); ?></p>
-			<h1 class="hero__title rise">
+			<h1 id="hero-title" class="hero__title rise">
 				<?php esc_html_e( 'Every customer', 'altigen-digital' ); ?>
 				<span class="hero__title-accent"><?php esc_html_e( 'served.', 'altigen-digital' ); ?></span>
 			</h1>
@@ -38,14 +39,14 @@ get_header();
 				<?php esc_html_e( 'Altigen helps organizations of every size, from schools, banks and credit unions to government agencies and global enterprises, serve every customer, any time, on any channel. It started with the phone, and now covers every chat, text and email too. We modernize your phones, organize every conversation and add AI agents for routine requests, starting wherever you are.', 'altigen-digital' ); ?>
 			</p>
 			<div class="hero__actions rise">
-				<a class="hero__btn-primary" href="#offers"><?php esc_html_e( 'Get a free assessment', 'altigen-digital' ); ?></a>
+				<a class="hero__btn-primary" href="#offers"><?php esc_html_e( 'Request a free demo', 'altigen-digital' ); ?></a>
 				<a class="hero__btn-secondary" href="#film">
 					<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 						<polygon points="7 4 20 12 7 20 7 4"></polygon>
 					</svg>
 					<?php esc_html_e( 'Watch our story', 'altigen-digital' ); ?>
 				</a>
-				<button class="hero__pause-btn" type="button" data-hero-toggle aria-label="<?php esc_attr_e( 'Pause background video', 'altigen-digital' ); ?>">
+				<button class="hero__pause-btn" type="button" data-hero-toggle aria-pressed="false" aria-label="<?php esc_attr_e( 'Pause background video', 'altigen-digital' ); ?>">
 					<svg class="hero__icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 						<rect x="6" y="5" width="4" height="14"></rect>
 						<rect x="14" y="5" width="4" height="14"></rect>
@@ -158,7 +159,8 @@ get_header();
 		</div>
 	</section>
 
-	<section class="stats">
+	<section class="stats" aria-labelledby="stats-title">
+		<h2 id="stats-title" class="sr-only"><?php esc_html_e( 'Altigen by the numbers', 'altigen-digital' ); ?></h2>
 		<div class="stats__inner">
 			<div>
 				<p class="stats__value">30<span class="stats__plus">+</span></p>
@@ -179,99 +181,108 @@ get_header();
 		</div>
 	</section>
 
-	<section id="film" class="film">
+	<section id="film" class="film" aria-labelledby="film-title">
 		<div class="film__inner">
 			<p class="film__eyebrow"><?php esc_html_e( 'Our story', 'altigen-digital' ); ?></p>
-			<h2 class="film__title"><?php esc_html_e( 'Every customer served.', 'altigen-digital' ); ?></h2>
-			<p class="film__lead"><?php esc_html_e( 'In 90 seconds: how we help schools, banks, agencies and businesses of every size take care of every customer, and build what comes next.', 'altigen-digital' ); ?></p>
+			<h2 id="film-title" class="film__title"><?php esc_html_e( 'Every customer served.', 'altigen-digital' ); ?></h2>
+			<p id="film-desc" class="film__lead"><?php esc_html_e( 'In 90 seconds: how we help schools, banks, agencies and businesses of every size take care of every customer, and build what comes next.', 'altigen-digital' ); ?></p>
 			<video
 				controls
 				class="film__video"
 				preload="none"
 				playsinline
-				poster="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/160f07d0a855e03c1db98d4da3893d6c.jpg' ) ); ?>"
-				src="<?php echo esc_url( altigen_digital_asset_url( 'assets/videos/a2b6871b946b0f559ff516fee506154c.mp4' ) ); ?>"
-			></video>
+				aria-label="<?php esc_attr_e( 'Altigen company story video (90 seconds)', 'altigen-digital' ); ?>"
+				aria-describedby="film-desc"
+				poster="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/altigen-our-story-poster.jpg' ) ); ?>"
+				src="<?php echo esc_url( altigen_digital_asset_url( 'assets/videos/altigen-our-story.mp4' ) ); ?>"
+			>
+				<track
+					kind="captions"
+					src="<?php echo esc_url( altigen_digital_asset_url( 'assets/videos/altigen-our-story.en.vtt' ) ); ?>"
+					srclang="en"
+					label="<?php esc_attr_e( 'English', 'altigen-digital' ); ?>"
+				>
+			</video>
 		</div>
 	</section>
 
-	<section id="path" class="path">
+	<section id="path" class="path" aria-labelledby="path-title">
 		<div class="path__inner">
 			<p class="path__eyebrow"><?php esc_html_e( 'Your path', 'altigen-digital' ); ?></p>
-			<h2 class="path__title"><?php esc_html_e( 'AI that answers first. People when it matters. Insight from every conversation.', 'altigen-digital' ); ?></h2>
+			<h2 id="path-title" class="path__title"><?php esc_html_e( 'AI that answers first. People when it matters. Insight from every conversation.', 'altigen-digital' ); ?></h2>
 			<p class="path__lead"><?php esc_html_e( 'Three steps that work together: AI handles the routine, your people handle the moments that matter, and every conversation makes you smarter.', 'altigen-digital' ); ?></p>
-			<div class="path__bar draw"></div>
+			<div class="path__bar draw" aria-hidden="true"></div>
 			<div class="path__grid">
 				<a href="<?php echo esc_url( home_url( '/coreinteract/' ) ); ?>" class="path__card path__card--1 rise">
-					<span class="path__num">1</span>
-					<span class="path__tag"><?php esc_html_e( 'CoreInteract', 'altigen-digital' ); ?></span>
+					<span class="path__num" aria-hidden="true">1</span>
+					<span class="path__tag"><span class="sr-only"><?php esc_html_e( 'Step 1: ', 'altigen-digital' ); ?></span><?php esc_html_e( 'CoreInteract', 'altigen-digital' ); ?></span>
 					<h3 class="path__card-title"><?php esc_html_e( 'Answer', 'altigen-digital' ); ?></h3>
 					<p class="path__card-text"><?php esc_html_e( 'AI agents serve every customer by phone or chat, day or night, and finish routine requests.', 'altigen-digital' ); ?></p>
-					<span class="path__card-link"><?php esc_html_e( 'Meet CoreInteract →', 'altigen-digital' ); ?></span>
+					<span class="path__card-link"><?php esc_html_e( 'Meet CoreInteract', 'altigen-digital' ); ?> <span aria-hidden="true">→</span></span>
 				</a>
 				<a href="<?php echo esc_url( home_url( '/coreengage/' ) ); ?>" class="path__card path__card--2 rise">
-					<span class="path__num">2</span>
-					<span class="path__tag"><?php esc_html_e( 'CoreEngage', 'altigen-digital' ); ?></span>
+					<span class="path__num" aria-hidden="true">2</span>
+					<span class="path__tag"><span class="sr-only"><?php esc_html_e( 'Step 2: ', 'altigen-digital' ); ?></span><?php esc_html_e( 'CoreEngage', 'altigen-digital' ); ?></span>
 					<h3 class="path__card-title"><?php esc_html_e( 'Assist', 'altigen-digital' ); ?></h3>
 					<p class="path__card-text"><?php esc_html_e( 'Anything that needs a person goes to the right one, with the details already captured, inside Microsoft Teams.', 'altigen-digital' ); ?></p>
-					<span class="path__card-link"><?php esc_html_e( 'How CoreEngage helps →', 'altigen-digital' ); ?></span>
+					<span class="path__card-link"><?php esc_html_e( 'How CoreEngage helps', 'altigen-digital' ); ?> <span aria-hidden="true">→</span></span>
 				</a>
 				<a href="<?php echo esc_url( home_url( '/call-analytics/' ) ); ?>" class="path__card path__card--3 rise">
-					<span class="path__num">3</span>
-					<span class="path__tag"><?php esc_html_e( 'Recording & analytics', 'altigen-digital' ); ?></span>
+					<span class="path__num" aria-hidden="true">3</span>
+					<span class="path__tag"><span class="sr-only"><?php esc_html_e( 'Step 3: ', 'altigen-digital' ); ?></span><?php esc_html_e( 'Recording & analytics', 'altigen-digital' ); ?></span>
 					<h3 class="path__card-title"><?php esc_html_e( 'Analyze', 'altigen-digital' ); ?></h3>
 					<p class="path__card-text"><?php esc_html_e( 'Every conversation is recorded, transcribed and scored for sentiment, so you see trends before they become problems.', 'altigen-digital' ); ?></p>
-					<span class="path__card-link"><?php esc_html_e( 'See call analytics →', 'altigen-digital' ); ?></span>
+					<span class="path__card-link"><?php esc_html_e( 'See call analytics', 'altigen-digital' ); ?> <span aria-hidden="true">→</span></span>
 				</a>
 			</div>
 			<p class="path__note">
 				<?php esc_html_e( "Still on an old phone system? We'll move you first, to Microsoft Teams or MaxCloud.", 'altigen-digital' ); ?>
-				<a href="<?php echo esc_url( home_url( '/teams-phone/' ) ); ?>" class="path__note-link"><?php esc_html_e( 'How the move works →', 'altigen-digital' ); ?></a>
+				<a href="<?php echo esc_url( home_url( '/teams-phone/' ) ); ?>" class="path__note-link"><?php esc_html_e( 'How the move works', 'altigen-digital' ); ?> <span aria-hidden="true">→</span></a>
 			</p>
 		</div>
 	</section>
 
-	<section class="industries">
+	<section class="industries" aria-labelledby="industries-title">
 		<div class="industries__inner">
 			<div class="industries__header">
-				<h2 class="industries__title"><?php esc_html_e( 'Who we help', 'altigen-digital' ); ?></h2>
-				<a href="<?php echo esc_url( home_url( '/all-industries/' ) ); ?>" class="industries__all-link"><?php esc_html_e( 'Every other industry →', 'altigen-digital' ); ?></a>
+				<h2 id="industries-title" class="industries__title"><?php esc_html_e( 'Who we help', 'altigen-digital' ); ?></h2>
+				<a href="<?php echo esc_url( home_url( '/all-industries/' ) ); ?>" class="industries__all-link"><?php esc_html_e( 'Every other industry', 'altigen-digital' ); ?> <span aria-hidden="true">→</span></a>
 			</div>
 			<div class="industries__grid">
 				<a href="<?php echo esc_url( home_url( '/schools/' ) ); ?>" class="tile industries__tile">
-					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/7e3fd9d4446ac61c880ca257a8e2338f.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Students heading out of school at the end of the day', 'altigen-digital' ); ?>">
-					<span class="industries__shade"></span>
+					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/industry-schools.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Students heading out of school at the end of the day', 'altigen-digital' ); ?>" width="1600" height="894" loading="lazy" decoding="async">
+					<span class="industries__shade" aria-hidden="true"></span>
 					<span class="industries__content">
 						<span class="industries__name"><?php esc_html_e( 'Schools', 'altigen-digital' ); ?></span>
 						<span class="industries__desc"><?php esc_html_e( 'Every family served, so the front office can focus on students.', 'altigen-digital' ); ?></span>
-						<span class="industries__cta"><?php esc_html_e( 'See how →', 'altigen-digital' ); ?></span>
+						<span class="industries__cta"><?php esc_html_e( 'See how', 'altigen-digital' ); ?> <span aria-hidden="true">→</span></span>
 					</span>
 				</a>
 				<a href="<?php echo esc_url( home_url( '/banks-credit-unions/' ) ); ?>" class="tile industries__tile">
-					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/5541824bcca55fe009270baaa1c53452.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Credit union staff on headsets, calm and smiling', 'altigen-digital' ); ?>">
-					<span class="industries__shade"></span>
+					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/industry-banks-credit-unions.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Credit union staff on headsets, calm and smiling', 'altigen-digital' ); ?>" width="1600" height="894" loading="lazy" decoding="async">
+					<span class="industries__shade" aria-hidden="true"></span>
 					<span class="industries__content">
 						<span class="industries__name"><?php esc_html_e( 'Banks & Credit Unions', 'altigen-digital' ); ?></span>
 						<span class="industries__desc"><?php esc_html_e( 'Customers get answers any hour, and your team gets time for real conversations.', 'altigen-digital' ); ?></span>
-						<span class="industries__cta"><?php esc_html_e( 'See how →', 'altigen-digital' ); ?></span>
+						<span class="industries__cta"><?php esc_html_e( 'See how', 'altigen-digital' ); ?> <span aria-hidden="true">→</span></span>
 					</span>
 				</a>
 				<a href="<?php echo esc_url( home_url( '/enterprise/' ) ); ?>" class="tile industries__tile">
-					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/24df7db179f4203db109b068bee9fd49.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Two managers in an everyday office checking a call report on a wall TV while their team works', 'altigen-digital' ); ?>">
-					<span class="industries__shade"></span>
+					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/industry-enterprise.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Two managers in an everyday office checking a call report on a wall TV while their team works', 'altigen-digital' ); ?>" width="960" height="997" loading="lazy" decoding="async">
+					<span class="industries__shade" aria-hidden="true"></span>
 					<span class="industries__content">
 						<span class="industries__name"><?php esc_html_e( 'Enterprise', 'altigen-digital' ); ?></span>
 						<span class="industries__desc"><?php esc_html_e( 'Contact center, AI agents and analytics for large and multi-site organizations, built on Microsoft Teams.', 'altigen-digital' ); ?></span>
-						<span class="industries__cta"><?php esc_html_e( 'See how →', 'altigen-digital' ); ?></span>
+						<span class="industries__cta"><?php esc_html_e( 'See how', 'altigen-digital' ); ?> <span aria-hidden="true">→</span></span>
 					</span>
 				</a>
 				<a href="<?php echo esc_url( home_url( '/government/' ) ); ?>" class="tile industries__tile">
-					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/9f0834b10340347cb1bc9795ce78f676.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Transportation department staff reviewing traffic monitors', 'altigen-digital' ); ?>">
-					<span class="industries__shade"></span>
+					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/industry-government.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Transportation department staff reviewing traffic monitors', 'altigen-digital' ); ?>" width="1600" height="894" loading="lazy" decoding="async">
+					<span class="industries__shade" aria-hidden="true"></span>
 					<span class="industries__content">
 						<span class="industries__name"><?php esc_html_e( 'Government', 'altigen-digital' ); ?></span>
 						<span class="industries__desc"><?php esc_html_e( 'Modern systems and answered calls for the agencies the public counts on.', 'altigen-digital' ); ?></span>
-						<span class="industries__cta"><?php esc_html_e( 'See how →', 'altigen-digital' ); ?></span>
+						<span class="industries__cta"><?php esc_html_e( 'See how', 'altigen-digital' ); ?> <span aria-hidden="true">→</span></span>
 					</span>
 				</a>
 			</div>
@@ -285,19 +296,19 @@ get_header();
 		</div>
 	</section>
 
-	<section class="story">
+	<section class="story" aria-labelledby="story-title">
 		<div class="story__inner">
 			<figure class="story__figure">
-				<img class="story__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/df582f5da748b2c159289d92f726bf5e.jpg' ) ); ?>" alt="<?php esc_attr_e( 'First Resource Bank, a community bank in the Pennsylvania Delaware Valley', 'altigen-digital' ); ?>">
+				<img class="story__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/customer-story-first-resource-bank.jpg' ) ); ?>" alt="<?php esc_attr_e( 'First Resource Bank, a community bank in the Pennsylvania Delaware Valley', 'altigen-digital' ); ?>" width="1024" height="683" loading="lazy" decoding="async">
 			</figure>
 			<div class="story__body">
-				<p class="story__eyebrow"><?php esc_html_e( 'Customer story', 'altigen-digital' ); ?></p>
+				<h2 id="story-title" class="story__eyebrow"><?php esc_html_e( 'Customer story', 'altigen-digital' ); ?></h2>
 				<blockquote class="story__quote"><?php esc_html_e( '“Customers love us because when they call we actually answer the phone.”', 'altigen-digital' ); ?></blockquote>
 				<p class="story__attribution">
 					<strong class="story__author"><?php esc_html_e( 'Brian Jackson', 'altigen-digital' ); ?></strong><?php esc_html_e( ', Executive Vice President & CIO, First Resource Bank', 'altigen-digital' ); ?>
 				</p>
 				<p class="story__link-wrap">
-					<a href="<?php echo esc_url( home_url( '/customer-stories/#first-resource' ) ); ?>" class="story__link"><?php esc_html_e( 'Read the story →', 'altigen-digital' ); ?></a>
+					<a href="<?php echo esc_url( home_url( '/customer-stories/#first-resource' ) ); ?>" class="story__link"><?php esc_html_e( 'Read the story', 'altigen-digital' ); ?> <span aria-hidden="true">→</span></a>
 				</p>
 				<p class="story__trusted-label"><?php esc_html_e( 'Also trusted by', 'altigen-digital' ); ?></p>
 				<div class="story__trusted-grid">
@@ -309,10 +320,10 @@ get_header();
 		</div>
 	</section>
 
-	<section id="faq" class="faq">
+	<section id="faq" class="faq" aria-labelledby="faq-title">
 		<div class="faq__inner">
 			<div class="faq__intro">
-				<h2 class="faq__title"><?php esc_html_e( 'Questions people ask us', 'altigen-digital' ); ?></h2>
+				<h2 id="faq-title" class="faq__title"><?php esc_html_e( 'Questions people ask us', 'altigen-digital' ); ?></h2>
 				<p class="faq__subtitle">
 					<?php esc_html_e( "Straight answers, in plain words. Can't find yours?", 'altigen-digital' ); ?>
 					<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="faq__ask-link"><?php esc_html_e( 'Ask us', 'altigen-digital' ); ?></a>.
@@ -389,9 +400,9 @@ get_header();
 		</div>
 	</section>
 
-	<section id="offers" class="offers drift">
+	<section id="offers" class="offers drift" aria-labelledby="offers-title">
 		<div class="offers__inner">
-			<h2 class="offers__title"><?php esc_html_e( 'Two easy ways to start', 'altigen-digital' ); ?></h2>
+			<h2 id="offers-title" class="offers__title"><?php esc_html_e( 'Two easy ways to start', 'altigen-digital' ); ?></h2>
 			<div class="offers__grid">
 				<div class="offers__card">
 					<h3 class="offers__card-title"><?php esc_html_e( 'Free phone system readiness check', 'altigen-digital' ); ?></h3>
@@ -407,7 +418,7 @@ get_header();
 		</div>
 	</section>
 
-	<section id="existing" class="existing">
+	<section id="existing" class="existing" aria-label="<?php esc_attr_e( 'Existing MaxCS and MaxCloud customers', 'altigen-digital' ); ?>">
 		<div class="existing__inner">
 			<p class="existing__text"><?php esc_html_e( "On MaxCS or MaxCloud? Here's your path forward.", 'altigen-digital' ); ?></p>
 			<div class="existing__actions">
