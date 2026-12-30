@@ -13,21 +13,18 @@ get_header();
 ?>
 
 <main id="main" class="site-main" tabindex="-1">
-	<section class="hero" aria-labelledby="hero-title">
-		<video
-			class="hero__video"
-			data-hero="1"
-			src="<?php echo esc_url( altigen_digital_asset_url( 'assets/videos/hero-customer-engagement-background.mp4' ) ); ?>"
-			poster="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/hero-background-poster.jpg' ) ); ?>"
-			autoplay
-			muted
-			loop
-			playsinline
-			tabindex="-1"
-			aria-hidden="true"
-		></video>
-		<div class="hero__overlay-side" aria-hidden="true"></div>
-		<div class="hero__overlay-bottom" aria-hidden="true"></div>
+	<section class="hero hero--home" aria-labelledby="hero-title">
+		<?php
+		get_template_part(
+			'template-parts/hero-media',
+			null,
+			array(
+				'video_path'     => 'assets/homepage/videos/hero-customer-engagement-background.mp4',
+				'poster_path'    => 'assets/homepage/images/hero-background-poster.jpg',
+				'bottom_overlay' => true,
+			)
+		);
+		?>
 
 		<div class="hero__inner">
 			<p class="hero__eyebrow rise"><?php esc_html_e( 'AI customer engagement · thirty years of customer experience', 'altigen-digital' ); ?></p>
@@ -46,15 +43,7 @@ get_header();
 					</svg>
 					<?php esc_html_e( 'Watch our story', 'altigen-digital' ); ?>
 				</a>
-				<button class="hero__pause-btn" type="button" data-hero-toggle aria-pressed="false" aria-label="<?php esc_attr_e( 'Pause background video', 'altigen-digital' ); ?>">
-					<svg class="hero__icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-						<rect x="6" y="5" width="4" height="14"></rect>
-						<rect x="14" y="5" width="4" height="14"></rect>
-					</svg>
-					<svg class="hero__icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
-						<polygon points="7 4 20 12 7 20 7 4"></polygon>
-					</svg>
-				</button>
+				<?php get_template_part( 'template-parts/hero-pause-button' ); ?>
 			</div>
 
 			<nav class="rise ilf" aria-label="<?php esc_attr_e( "I'm looking for", 'altigen-digital' ); ?>">
@@ -193,12 +182,12 @@ get_header();
 				playsinline
 				aria-label="<?php esc_attr_e( 'Altigen company story video (90 seconds)', 'altigen-digital' ); ?>"
 				aria-describedby="film-desc"
-				poster="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/altigen-our-story-poster.jpg' ) ); ?>"
-				src="<?php echo esc_url( altigen_digital_asset_url( 'assets/videos/altigen-our-story.mp4' ) ); ?>"
+				poster="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/images/altigen-our-story-poster.jpg' ) ); ?>"
+				src="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/videos/altigen-our-story.mp4' ) ); ?>"
 			>
 				<track
 					kind="captions"
-					src="<?php echo esc_url( altigen_digital_asset_url( 'assets/videos/altigen-our-story.en.vtt' ) ); ?>"
+					src="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/videos/altigen-our-story.en.vtt' ) ); ?>"
 					srclang="en"
 					label="<?php esc_attr_e( 'English', 'altigen-digital' ); ?>"
 				>
@@ -250,7 +239,7 @@ get_header();
 			</div>
 			<div class="industries__grid">
 				<a href="<?php echo esc_url( home_url( '/schools/' ) ); ?>" class="tile industries__tile">
-					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/industry-schools.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Students heading out of school at the end of the day', 'altigen-digital' ); ?>" width="1600" height="894" loading="lazy" decoding="async">
+					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/images/industry-schools.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Students heading out of school at the end of the day', 'altigen-digital' ); ?>" width="1600" height="894" loading="lazy" decoding="async">
 					<span class="industries__shade" aria-hidden="true"></span>
 					<span class="industries__content">
 						<span class="industries__name"><?php esc_html_e( 'Schools', 'altigen-digital' ); ?></span>
@@ -259,7 +248,7 @@ get_header();
 					</span>
 				</a>
 				<a href="<?php echo esc_url( home_url( '/banks-credit-unions/' ) ); ?>" class="tile industries__tile">
-					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/industry-banks-credit-unions.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Credit union staff on headsets, calm and smiling', 'altigen-digital' ); ?>" width="1600" height="894" loading="lazy" decoding="async">
+					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/images/industry-banks-credit-unions.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Credit union staff on headsets, calm and smiling', 'altigen-digital' ); ?>" width="1600" height="894" loading="lazy" decoding="async">
 					<span class="industries__shade" aria-hidden="true"></span>
 					<span class="industries__content">
 						<span class="industries__name"><?php esc_html_e( 'Banks & Credit Unions', 'altigen-digital' ); ?></span>
@@ -268,7 +257,7 @@ get_header();
 					</span>
 				</a>
 				<a href="<?php echo esc_url( home_url( '/enterprise/' ) ); ?>" class="tile industries__tile">
-					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/industry-enterprise.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Two managers in an everyday office checking a call report on a wall TV while their team works', 'altigen-digital' ); ?>" width="960" height="997" loading="lazy" decoding="async">
+					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/images/industry-enterprise.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Two managers in an everyday office checking a call report on a wall TV while their team works', 'altigen-digital' ); ?>" width="960" height="997" loading="lazy" decoding="async">
 					<span class="industries__shade" aria-hidden="true"></span>
 					<span class="industries__content">
 						<span class="industries__name"><?php esc_html_e( 'Enterprise', 'altigen-digital' ); ?></span>
@@ -277,7 +266,7 @@ get_header();
 					</span>
 				</a>
 				<a href="<?php echo esc_url( home_url( '/government/' ) ); ?>" class="tile industries__tile">
-					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/industry-government.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Transportation department staff reviewing traffic monitors', 'altigen-digital' ); ?>" width="1600" height="894" loading="lazy" decoding="async">
+					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/images/industry-government.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Transportation department staff reviewing traffic monitors', 'altigen-digital' ); ?>" width="1600" height="894" loading="lazy" decoding="async">
 					<span class="industries__shade" aria-hidden="true"></span>
 					<span class="industries__content">
 						<span class="industries__name"><?php esc_html_e( 'Government', 'altigen-digital' ); ?></span>
@@ -299,7 +288,7 @@ get_header();
 	<section class="story" aria-labelledby="story-title">
 		<div class="story__inner">
 			<figure class="story__figure">
-				<img class="story__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/images/customer-story-first-resource-bank.jpg' ) ); ?>" alt="<?php esc_attr_e( 'First Resource Bank, a community bank in the Pennsylvania Delaware Valley', 'altigen-digital' ); ?>" width="1024" height="683" loading="lazy" decoding="async">
+				<img class="story__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/images/customer-story-first-resource-bank.jpg' ) ); ?>" alt="<?php esc_attr_e( 'First Resource Bank, a community bank in the Pennsylvania Delaware Valley', 'altigen-digital' ); ?>" width="1024" height="683" loading="lazy" decoding="async">
 			</figure>
 			<div class="story__body">
 				<h2 id="story-title" class="story__eyebrow"><?php esc_html_e( 'Customer story', 'altigen-digital' ); ?></h2>
@@ -320,85 +309,53 @@ get_header();
 		</div>
 	</section>
 
-	<section id="faq" class="faq" aria-labelledby="faq-title">
-		<div class="faq__inner">
-			<div class="faq__intro">
-				<h2 id="faq-title" class="faq__title"><?php esc_html_e( 'Questions people ask us', 'altigen-digital' ); ?></h2>
-				<p class="faq__subtitle">
-					<?php esc_html_e( "Straight answers, in plain words. Can't find yours?", 'altigen-digital' ); ?>
-					<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="faq__ask-link"><?php esc_html_e( 'Ask us', 'altigen-digital' ); ?></a>.
-				</p>
-			</div>
-			<div class="faq__list">
-				<details class="faq__item">
-					<summary class="faq__summary">
-						<?php esc_html_e( 'What does Altigen do?', 'altigen-digital' ); ?>
-						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="faq-chev">
-							<polyline points="6 9 12 15 18 9"></polyline>
-						</svg>
-					</summary>
-					<p class="faq__answer"><?php esc_html_e( 'Altigen helps organizations of every size, from schools, banks and credit unions to government agencies and global enterprises, serve every customer, any time, on any channel: phone, chat, text and email. We move you to a modern phone system, organize every conversation with a contact center, and add AI agents that handle routine requests day or night. Our roots are in voice: we have been taking care of customers for thirty years.', 'altigen-digital' ); ?></p>
-				</details>
-				<details class="faq__item">
-					<summary class="faq__summary">
-						<?php esc_html_e( 'What is CoreInteract?', 'altigen-digital' ); ?>
-						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="faq-chev">
-							<polyline points="6 9 12 15 18 9"></polyline>
-						</svg>
-					</summary>
-					<p class="faq__answer"><?php esc_html_e( "CoreInteract is Altigen's conversational AI platform. Its AI agents answer phone calls by voice and text, complete routine requests such as reporting an absence or checking a balance, and hand the caller to a person, with the details already captured, when a person is needed.", 'altigen-digital' ); ?></p>
-				</details>
-				<details class="faq__item">
-					<summary class="faq__summary">
-						<?php esc_html_e( 'What is CoreEngage?', 'altigen-digital' ); ?>
-						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="faq-chev">
-							<polyline points="6 9 12 15 18 9"></polyline>
-						</svg>
-					</summary>
-					<p class="faq__answer"><?php esc_html_e( "CoreEngage is Altigen's contact center built into Microsoft Teams. It adds call queues, routing, wallboards and reporting, so your team answers customers from the app they already use.", 'altigen-digital' ); ?></p>
-				</details>
-				<details class="faq__item">
-					<summary class="faq__summary">
-						<?php esc_html_e( 'Do we have to replace our phone system?', 'altigen-digital' ); ?>
-						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="faq-chev">
-							<polyline points="6 9 12 15 18 9"></polyline>
-						</svg>
-					</summary>
-					<p class="faq__answer"><?php esc_html_e( 'No. CoreInteract works in front of Microsoft Teams, Altigen MaxCloud, or the phone system or contact center you already own. You can modernize your phones later, or not at all.', 'altigen-digital' ); ?></p>
-				</details>
-				<details class="faq__item">
-					<summary class="faq__summary">
-						<?php esc_html_e( 'Do we have to use Microsoft Teams?', 'altigen-digital' ); ?>
-						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="faq-chev">
-							<polyline points="6 9 12 15 18 9"></polyline>
-						</svg>
-					</summary>
-					<p class="faq__answer">
-						<?php esc_html_e( "No. If you'd rather not use Teams, Altigen MaxCloud is a complete cloud phone system with calling, video meetings, chat and mobile apps, hosted and supported by Altigen. Our AI agents work in front of either one.", 'altigen-digital' ); ?>
-						<a href="<?php echo esc_url( home_url( '/existing-customers/#maxcloud' ) ); ?>" class="faq__inline-link"><?php esc_html_e( 'About MaxCloud', 'altigen-digital' ); ?></a>
-					</p>
-				</details>
-				<details class="faq__item">
-					<summary class="faq__summary">
-						<?php esc_html_e( 'How do AI agents hand a call to a person?', 'altigen-digital' ); ?>
-						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="faq-chev">
-							<polyline points="6 9 12 15 18 9"></polyline>
-						</svg>
-					</summary>
-					<p class="faq__answer"><?php esc_html_e( 'When a caller is upset, the request is sensitive, or the question is outside what the agent handles, it transfers the call to the right staff member with a summary, so the caller never has to repeat themselves.', 'altigen-digital' ); ?></p>
-				</details>
-				<details class="faq__item">
-					<summary class="faq__summary">
-						<?php esc_html_e( 'How do we get started?', 'altigen-digital' ); ?>
-						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="faq-chev">
-							<polyline points="6 9 12 15 18 9"></polyline>
-						</svg>
-					</summary>
-					<p class="faq__answer"><?php esc_html_e( 'Start with a free assessment of your phone system, or a free CoreInteract demo agent you can call and hear. Most organizations then begin with one step: Move, Organize or Automate.', 'altigen-digital' ); ?></p>
-				</details>
-			</div>
-		</div>
-	</section>
+	<?php
+	get_template_part(
+		'template-parts/section-faq',
+		null,
+		array(
+			'id'            => 'faq',
+			'layout'        => 'split',
+			'title'         => __( 'Questions people ask us', 'altigen-digital' ),
+			'subtitle_html' => sprintf(
+				/* translators: %s: contact link */
+				__( "Straight answers, in plain words. Can't find yours? %s.", 'altigen-digital' ),
+				'<a href="' . esc_url( home_url( '/contact/' ) ) . '" class="faq__ask-link">' . esc_html__( 'Ask us', 'altigen-digital' ) . '</a>'
+			),
+			'items'         => array(
+				array(
+					'question' => __( 'What does Altigen do?', 'altigen-digital' ),
+					'answer'   => esc_html__( 'Altigen helps organizations of every size, from schools, banks and credit unions to government agencies and global enterprises, serve every customer, any time, on any channel: phone, chat, text and email. We move you to a modern phone system, organize every conversation with a contact center, and add AI agents that handle routine requests day or night. Our roots are in voice: we have been taking care of customers for thirty years.', 'altigen-digital' ),
+				),
+				array(
+					'question' => __( 'What is CoreInteract?', 'altigen-digital' ),
+					'answer'   => esc_html__( "CoreInteract is Altigen's conversational AI platform. Its AI agents answer phone calls by voice and text, complete routine requests such as reporting an absence or checking a balance, and hand the caller to a person, with the details already captured, when a person is needed.", 'altigen-digital' ),
+				),
+				array(
+					'question' => __( 'What is CoreEngage?', 'altigen-digital' ),
+					'answer'   => esc_html__( "CoreEngage is Altigen's contact center built into Microsoft Teams. It adds call queues, routing, wallboards and reporting, so your team answers customers from the app they already use.", 'altigen-digital' ),
+				),
+				array(
+					'question' => __( 'Do we have to replace our phone system?', 'altigen-digital' ),
+					'answer'   => esc_html__( 'No. CoreInteract works in front of Microsoft Teams, Altigen MaxCloud, or the phone system or contact center you already own. You can modernize your phones later, or not at all.', 'altigen-digital' ),
+				),
+				array(
+					'question' => __( 'Do we have to use Microsoft Teams?', 'altigen-digital' ),
+					'answer'   => esc_html__( "No. If you'd rather not use Teams, Altigen MaxCloud is a complete cloud phone system with calling, video meetings, chat and mobile apps, hosted and supported by Altigen. Our AI agents work in front of either one.", 'altigen-digital' )
+						. ' <a href="' . esc_url( home_url( '/existing-customers/#maxcloud' ) ) . '" class="faq__inline-link">' . esc_html__( 'About MaxCloud', 'altigen-digital' ) . '</a>',
+				),
+				array(
+					'question' => __( 'How do AI agents hand a call to a person?', 'altigen-digital' ),
+					'answer'   => esc_html__( 'When a caller is upset, the request is sensitive, or the question is outside what the agent handles, it transfers the call to the right staff member with a summary, so the caller never has to repeat themselves.', 'altigen-digital' ),
+				),
+				array(
+					'question' => __( 'How do we get started?', 'altigen-digital' ),
+					'answer'   => esc_html__( 'Start with a free assessment of your phone system, or a free CoreInteract demo agent you can call and hear. Most organizations then begin with one step: Move, Organize or Automate.', 'altigen-digital' ),
+				),
+			),
+		)
+	);
+	?>
 
 	<section id="offers" class="offers drift" aria-labelledby="offers-title">
 		<div class="offers__inner">

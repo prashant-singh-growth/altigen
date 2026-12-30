@@ -1,0 +1,341 @@
+/* Altigen Digital — Shared Components & Section Styles
+ *
+ * Loaded after css/header-footer.css. Uses color and layout tokens defined in
+ * style.css (:root) so updating brand variables updates every page.
+ */
+
+/* Shared keyframe animations */
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.rise {
+	animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Landmark focus helper */
+.site-main:focus {
+	outline: none;
+}
+
+/* Shared hero foundation (homepage & industry/product pages) */
+.hero {
+	position: relative;
+	background: var(--color-navy-deep);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+
+.hero__video {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.hero__overlay-side {
+	position: absolute;
+	inset: 0;
+}
+
+.hero__inner {
+	position: relative;
+	z-index: 2;
+	max-width: var(--container-max);
+	width: 100%;
+	box-sizing: border-box;
+	margin: 0 auto;
+	flex: 1 1 0%;
+}
+
+.hero__eyebrow {
+	margin: 0 0 18px;
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--color-cyan);
+}
+
+.hero__title {
+	animation-delay: 0.1s;
+	margin: 0 0 24px;
+	font-weight: 800;
+	color: var(--color-white);
+}
+
+.hero__lead {
+	animation-delay: 0.2s;
+	margin: 0 0 36px;
+	font-size: 21px;
+	line-height: 1.5;
+	color: var(--color-on-dark-soft);
+}
+
+.hero__actions {
+	animation-delay: 0.3s;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+}
+
+.hero__btn-primary {
+	background: var(--color-cyan);
+	color: var(--color-navy);
+	text-decoration: none;
+	padding: 16px 28px;
+	border-radius: 10px;
+	font-weight: 700;
+	font-size: 17px;
+}
+
+.hero__btn-primary:hover {
+	color: var(--color-navy);
+	background: var(--color-cyan-light);
+}
+
+.hero__btn-link {
+	align-self: center;
+	color: var(--color-white);
+	font-weight: 600;
+	font-size: 17px;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+	padding: 14px 6px;
+}
+
+.hero__btn-link:hover {
+	color: var(--color-cyan-light);
+}
+
+.hero__btn-secondary {
+	color: var(--color-white);
+	text-decoration: none;
+	padding: 15px 24px;
+	border-radius: 10px;
+	font-weight: 700;
+	font-size: 17px;
+	border: 1px solid var(--color-white-40);
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	background: var(--color-white-06);
+	backdrop-filter: blur(6px);
+}
+
+.hero__btn-secondary:hover {
+	color: var(--color-white);
+	background: var(--color-white-12);
+}
+
+.hero__pause-btn {
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	border: 1px solid var(--color-white-40);
+	background: var(--color-white-06);
+	color: var(--color-white);
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.hero__pause-btn:hover {
+	background: var(--color-white-12);
+}
+
+.hero__pause-btn svg[hidden],
+.hero__pause-btn .hero__icon-play,
+.hero__pause-btn[aria-pressed="true"] .hero__icon-pause {
+	display: none;
+}
+
+.hero__pause-btn[aria-pressed="true"] .hero__icon-play {
+	display: block;
+}
+
+.hero :focus-visible {
+	outline: 3px solid var(--color-cyan-light);
+	outline-offset: 3px;
+}
+
+/* Shared button utilities */
+.btn-blue {
+	display: inline-block;
+	background: var(--color-blue);
+	color: var(--color-white);
+	text-decoration: none;
+	padding: 14px 24px;
+	border-radius: 8px;
+	font-weight: 600;
+}
+
+.btn-blue:hover {
+	background: var(--color-blue-hover);
+	color: var(--color-white);
+}
+
+/* Shared FAQ accordion (split layout for homepage, centered carded layout for inner pages) */
+.faq {
+	scroll-margin-top: 24px;
+}
+
+.faq :focus-visible {
+	outline: 3px solid var(--color-blue-hover);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+.faq-chev {
+	transition: transform 0.25s ease;
+	flex: none;
+	color: var(--color-blue);
+}
+
+details[open] .faq-chev {
+	transform: rotate(180deg);
+}
+
+.faq__inline-link {
+	font-weight: 600;
+	color: var(--color-blue);
+}
+
+.faq__inline-link:hover {
+	color: var(--color-blue-hover);
+}
+
+/* Split layout (homepage) */
+.faq--split .faq__inner {
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 110px 24px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 56px;
+}
+
+.faq--split .faq__intro {
+	flex: 1 1 320px;
+	min-width: 0;
+}
+
+.faq--split .faq__title {
+	margin: 0 0 16px;
+	font-size: clamp(40px, 5vw, 56px);
+	line-height: 1.02;
+	letter-spacing: -0.02em;
+	color: var(--color-navy);
+}
+
+.faq--split .faq__subtitle {
+	margin: 0;
+	font-size: 18px;
+	color: var(--color-text-muted);
+}
+
+.faq--split .faq__ask-link {
+	font-weight: 700;
+}
+
+.faq--split .faq__list {
+	flex: 2 1 560px;
+	min-width: 0;
+	border-top: 1px solid var(--color-border);
+}
+
+.faq--split .faq__item {
+	border-bottom: 1px solid var(--color-border);
+	padding: 4px 0;
+}
+
+.faq--split .faq__summary {
+	list-style: none;
+	cursor: pointer;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	padding: 22px 0;
+	font-size: 20px;
+	font-weight: 700;
+	color: var(--color-navy);
+}
+
+.faq--split .faq__answer {
+	margin: 0 0 24px;
+	font-size: 17px;
+	color: var(--color-text-secondary);
+	max-width: 72ch;
+}
+
+/* Centered carded layout (schools & industry pages) */
+.faq--centered .faq__inner {
+	max-width: 860px;
+	margin: 0 auto;
+	padding: 88px 24px;
+}
+
+.faq--centered .faq__title {
+	margin: 0 0 28px;
+	font-family: var(--font-sans);
+	font-size: clamp(30px, 3.4vw, 42px);
+	line-height: 1.15;
+	color: var(--color-navy);
+}
+
+.faq--centered .faq__list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.faq--centered .faq__item {
+	border: 1px solid var(--color-border);
+	border-radius: 12px;
+	padding: 18px 22px;
+}
+
+.faq--centered .faq__summary {
+	list-style: none;
+	cursor: pointer;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--color-navy);
+}
+
+.faq--centered .faq__answer {
+	margin: 12px 0 0;
+	color: var(--color-text-secondary);
+}
+
+@media (max-width: 640px) {
+	.hero__lead {
+		font-size: 18px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rise {
+		animation: none;
+	}
+
+	.faq-chev {
+		transition: none;
+	}
+}

@@ -95,6 +95,15 @@ function altigen_digital_resource_hints( $urls, $relation_type ) {
 add_filter( 'wp_resource_hints', 'altigen_digital_resource_hints', 10, 2 );
 
 /**
+ * Returns true when rendering the Schools page template.
+ *
+ * @return bool
+ */
+function altigen_digital_is_schools_page() {
+	return is_page_template( 'page-schools.php' ) || is_page( 'schools' );
+}
+
+/**
  * Enqueues theme fonts, stylesheets, and scripts.
  */
 function altigen_digital_enqueue_assets() {
@@ -119,6 +128,13 @@ function altigen_digital_enqueue_assets() {
 		altigen_digital_asset_version( 'css/header-footer.css' )
 	);
 
+	wp_enqueue_style(
+		'altigen-digital-components',
+		altigen_digital_asset_url( 'css/components.css' ),
+		array( 'altigen-digital-header-footer' ),
+		altigen_digital_asset_version( 'css/components.css' )
+	);
+
 	wp_enqueue_script(
 		'altigen-digital-header-footer',
 		altigen_digital_asset_url( 'js/header-footer.js' ),
@@ -131,15 +147,30 @@ function altigen_digital_enqueue_assets() {
 		wp_enqueue_style(
 			'altigen-digital-homepage',
 			altigen_digital_asset_url( 'css/homepage.css' ),
-			array( 'altigen-digital-header-footer' ),
+			array( 'altigen-digital-components' ),
 			altigen_digital_asset_version( 'css/homepage.css' )
 		);
 
 		wp_enqueue_script(
-			'altigen-digital-homepage',
-			altigen_digital_asset_url( 'js/homepage.js' ),
+			'altigen-digital-hero-video',
+			altigen_digital_asset_url( 'js/hero-video.js' ),
 			array(),
-			altigen_digital_asset_version( 'js/homepage.js' ),
+			altigen_digital_asset_version( 'js/hero-video.js' ),
+			true
+		);
+	} elseif ( altigen_digital_is_schools_page() ) {
+		wp_enqueue_style(
+			'altigen-digital-schools',
+			altigen_digital_asset_url( 'css/schools.css' ),
+			array( 'altigen-digital-components' ),
+			altigen_digital_asset_version( 'css/schools.css' )
+		);
+
+		wp_enqueue_script(
+			'altigen-digital-hero-video',
+			altigen_digital_asset_url( 'js/hero-video.js' ),
+			array(),
+			altigen_digital_asset_version( 'js/hero-video.js' ),
 			true
 		);
 	}

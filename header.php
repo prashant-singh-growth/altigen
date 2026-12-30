@@ -9,8 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$altigen_logo_url = altigen_digital_asset_url( 'assets/images/logo-light.webp' );
-$altigen_cta_url  = is_front_page() ? '#offers' : home_url( '/#offers' );
+$altigen_logo_url    = altigen_digital_asset_url( 'assets/images/logo-light.webp' );
+$altigen_is_schools  = function_exists( 'altigen_digital_is_schools_page' ) && altigen_digital_is_schools_page();
+$altigen_cta_url     = is_front_page() ? '#offers' : ( $altigen_is_schools ? home_url( '/contact/#demo' ) : home_url( '/#offers' ) );
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -18,6 +19,8 @@ $altigen_cta_url  = is_front_page() ? '#offers' : home_url( '/#offers' );
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<?php if ( is_front_page() ) : ?>
 		<meta name="description" content="<?php esc_attr_e( 'Altigen helps schools, banks, credit unions, agencies and businesses serve every customer, any time, on any channel, with AI agents, a Teams contact center and cloud phones.', 'altigen-digital' ); ?>">
+	<?php elseif ( $altigen_is_schools ) : ?>
+		<meta name="description" content="<?php esc_attr_e( 'Every family served: AI agents that take absences, closures and bus questions day or night, in many languages, plus modern phones for every school. Buy through MiCTA.', 'altigen-digital' ); ?>">
 	<?php endif; ?>
 	<?php wp_head(); ?>
 </head>
@@ -77,7 +80,7 @@ $altigen_cta_url  = is_front_page() ? '#offers' : home_url( '/#offers' );
 							</svg>
 						</summary>
 						<div id="mobile-industries-list" class="nav-burger__sublist">
-							<a class="nav-burger__sublink" href="<?php echo esc_url( home_url( '/schools/' ) ); ?>"><?php esc_html_e( 'Schools', 'altigen-digital' ); ?></a>
+							<a class="nav-burger__sublink" href="<?php echo esc_url( home_url( '/schools/' ) ); ?>"<?php echo $altigen_is_schools ? ' aria-current="page"' : ''; ?>><?php esc_html_e( 'Schools', 'altigen-digital' ); ?></a>
 							<a class="nav-burger__sublink" href="<?php echo esc_url( home_url( '/banks-credit-unions/' ) ); ?>"><?php esc_html_e( 'Banks & Credit Unions', 'altigen-digital' ); ?></a>
 							<a class="nav-burger__sublink" href="<?php echo esc_url( home_url( '/government/' ) ); ?>"><?php esc_html_e( 'Government', 'altigen-digital' ); ?></a>
 							<a class="nav-burger__sublink" href="<?php echo esc_url( home_url( '/enterprise/' ) ); ?>"><?php esc_html_e( 'Enterprise', 'altigen-digital' ); ?></a>
@@ -131,14 +134,14 @@ $altigen_cta_url  = is_front_page() ? '#offers' : home_url( '/#offers' );
 				} else {
 					?>
 					<details class="nav-dropdown" name="site-nav-dropdown">
-						<summary class="nav-dropdown__trigger" aria-expanded="false" aria-controls="nav-industries-panel">
+						<summary class="nav-dropdown__trigger<?php echo $altigen_is_schools ? ' is-active' : ''; ?>" aria-expanded="false" aria-controls="nav-industries-panel">
 							<?php esc_html_e( 'Industries', 'altigen-digital' ); ?>
 							<svg class="nav-dropdown__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 								<polyline points="6 9 12 15 18 9"></polyline>
 							</svg>
 						</summary>
 						<div id="nav-industries-panel" class="nav-dropdown__panel">
-							<a class="nav-dropdown__item" href="<?php echo esc_url( home_url( '/schools/' ) ); ?>">
+							<a class="nav-dropdown__item<?php echo $altigen_is_schools ? ' is-active' : ''; ?>" href="<?php echo esc_url( home_url( '/schools/' ) ); ?>"<?php echo $altigen_is_schools ? ' aria-current="page"' : ''; ?>>
 								<span class="nav-dropdown__title"><?php esc_html_e( 'Schools', 'altigen-digital' ); ?></span>
 								<span class="nav-dropdown__desc"><?php esc_html_e( 'K-12 districts', 'altigen-digital' ); ?></span>
 							</a>

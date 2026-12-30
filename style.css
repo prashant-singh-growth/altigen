@@ -11,12 +11,100 @@ Requires PHP: 7.4
 Text Domain: altigen-digital
 */
 
-/*
- * Header and footer styles are loaded from css/header-footer.css to avoid
- * duplicate CSS rules. Homepage-specific styles are loaded conditionally from
- * css/homepage.css via functions.php.
- */
+/* ==========================================================================
+   Altigen Digital — Brand Colors & Global Design Tokens
+   Update any color below to re-theme the entire site.
+   ========================================================================== */
 
- .hello{
-    color: red;
- }
+:root {
+	/* Brand Palette */
+	--color-navy-deep: #030E22;
+	--color-navy: #051C3D;
+	--color-navy-mid: #0A2E63;
+	--color-blue: #006EE3;
+	--color-blue-hover: #0050A8;
+	--color-cyan: #36B8E9;
+	--color-cyan-light: #7FD3F5;
+
+	/* Semantic / Status */
+	--color-live: #34D399;
+
+	/* Neutrals & Surfaces */
+	--color-white: #FFFFFF;
+	--color-black: #000000;
+	--color-surface-ice: #F3FAFF;
+	--color-surface-tint: #F4F8FD;
+	--color-surface-hover: #F1F5F9;
+
+	/* Borders & Muted Text on Dark */
+	--color-border: #E2E8F0;
+	--color-border-strong: #CBD5E1;
+	--color-border-dashed: #94A3B8;
+
+	/* Text on Light */
+	--color-text: #0F172A;
+	--color-text-dark: #1E293B;
+	--color-text-secondary: #334155;
+	--color-text-muted: #475569;
+	--color-text-subtle: #64748B;
+
+	/* Text on Dark (semantic aliases) */
+	--color-on-dark: var(--color-white);
+	--color-on-dark-soft: var(--color-border);
+	--color-on-dark-muted: var(--color-border-strong);
+	--color-on-dark-subtle: var(--color-border-dashed);
+
+	/* Dynamic Translucent Tokens (automatically follow brand hex changes) */
+	--color-white-02: color-mix(in srgb, var(--color-white) 2%, transparent);
+	--color-white-03: color-mix(in srgb, var(--color-white) 3%, transparent);
+	--color-white-06: color-mix(in srgb, var(--color-white) 6%, transparent);
+	--color-white-08: color-mix(in srgb, var(--color-white) 8%, transparent);
+	--color-white-09: color-mix(in srgb, var(--color-white) 9%, transparent);
+	--color-white-10: color-mix(in srgb, var(--color-white) 10%, transparent);
+	--color-white-12: color-mix(in srgb, var(--color-white) 12%, transparent);
+	--color-white-14: color-mix(in srgb, var(--color-white) 14%, transparent);
+	--color-white-18: color-mix(in srgb, var(--color-white) 18%, transparent);
+	--color-white-24: color-mix(in srgb, var(--color-white) 24%, transparent);
+	--color-white-35: color-mix(in srgb, var(--color-white) 35%, transparent);
+	--color-white-40: color-mix(in srgb, var(--color-white) 40%, transparent);
+
+	--color-cyan-16: color-mix(in srgb, var(--color-cyan) 16%, transparent);
+	--color-cyan-18: color-mix(in srgb, var(--color-cyan) 18%, transparent);
+	--color-cyan-22: color-mix(in srgb, var(--color-cyan) 22%, transparent);
+	--color-cyan-28: color-mix(in srgb, var(--color-cyan) 28%, transparent);
+	--color-cyan-75: color-mix(in srgb, var(--color-cyan) 75%, transparent);
+	--color-cyan-light-75: color-mix(in srgb, var(--color-cyan-light) 75%, transparent);
+	--color-blue-12: color-mix(in srgb, var(--color-blue) 12%, transparent);
+	--color-live-70: color-mix(in srgb, var(--color-live) 70%, transparent);
+
+	--color-navy-deep-00: color-mix(in srgb, var(--color-navy-deep) 0%, transparent);
+	--color-navy-deep-15: color-mix(in srgb, var(--color-navy-deep) 15%, transparent);
+	--color-navy-deep-35: color-mix(in srgb, var(--color-navy-deep) 35%, transparent);
+	--color-navy-deep-38: color-mix(in srgb, var(--color-navy-deep) 38%, transparent);
+	--color-navy-deep-45: color-mix(in srgb, var(--color-navy-deep) 45%, transparent);
+	--color-navy-deep-70: color-mix(in srgb, var(--color-navy-deep) 70%, transparent);
+	--color-navy-deep-85: color-mix(in srgb, var(--color-navy-deep) 85%, transparent);
+	--color-navy-deep-92: color-mix(in srgb, var(--color-navy-deep) 92%, transparent);
+
+	--color-navy-00: color-mix(in srgb, var(--color-navy) 0%, transparent);
+	--color-navy-14: color-mix(in srgb, var(--color-navy) 14%, transparent);
+	--color-navy-15: color-mix(in srgb, var(--color-navy) 15%, transparent);
+	--color-navy-70: color-mix(in srgb, var(--color-navy) 70%, transparent);
+	--color-navy-72: color-mix(in srgb, var(--color-navy) 72%, transparent);
+	--color-navy-92: color-mix(in srgb, var(--color-navy) 92%, transparent);
+
+	--color-black-35: color-mix(in srgb, var(--color-black) 35%, transparent);
+	--color-black-40: color-mix(in srgb, var(--color-black) 40%, transparent);
+	--color-black-45: color-mix(in srgb, var(--color-black) 45%, transparent);
+
+	/* Typography & Layout */
+	--font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+	--container-max: 1240px;
+}
+
+/*
+ * Header and footer styles are loaded from css/header-footer.css.
+ * Shared component styles (hero base, buttons, FAQ, animations) are loaded
+ * from css/components.css. Page-specific styles are loaded conditionally
+ * from css/homepage.css and css/schools.css via functions.php.
+ */
