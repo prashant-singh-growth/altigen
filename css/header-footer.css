@@ -613,11 +613,7 @@ summary::-webkit-details-marker {
 	}
 }
 
-@media (max-width: 782px) {
-	.admin-bar .site-header {
-		top: 46px;
-	}
-}
+
 
 @media (max-width: 640px) {
 	.site-header__utility-wrap {
