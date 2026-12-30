@@ -20,7 +20,7 @@ get_header();
 			null,
 			array(
 				'video_path'     => 'assets/homepage/videos/hero-customer-engagement-background.mp4',
-				'poster_path'    => 'assets/homepage/images/hero-background-poster.jpg',
+				'poster_path'    => 'assets/homepage/images/hero-background-poster.webp',
 				'bottom_overlay' => true,
 			)
 		);
@@ -182,7 +182,7 @@ get_header();
 				playsinline
 				aria-label="<?php esc_attr_e( 'Altigen company story video (90 seconds)', 'altigen-digital' ); ?>"
 				aria-describedby="film-desc"
-				poster="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/images/altigen-our-story-poster.jpg' ) ); ?>"
+				poster="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/images/altigen-our-story-poster.webp' ) ); ?>"
 				src="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/videos/altigen-our-story.mp4' ) ); ?>"
 			>
 				<track
@@ -239,7 +239,7 @@ get_header();
 			</div>
 			<div class="industries__grid">
 				<a href="<?php echo esc_url( home_url( '/schools/' ) ); ?>" class="tile industries__tile">
-					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/images/industry-schools.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Students heading out of school at the end of the day', 'altigen-digital' ); ?>" width="1600" height="894" loading="lazy" decoding="async">
+					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/images/industry-schools.webp' ) ); ?>" alt="<?php esc_attr_e( 'Students heading out of school at the end of the day', 'altigen-digital' ); ?>" width="1600" height="894" loading="lazy" decoding="async">
 					<span class="industries__shade" aria-hidden="true"></span>
 					<span class="industries__content">
 						<span class="industries__name"><?php esc_html_e( 'Schools', 'altigen-digital' ); ?></span>
@@ -248,7 +248,7 @@ get_header();
 					</span>
 				</a>
 				<a href="<?php echo esc_url( home_url( '/banks-credit-unions/' ) ); ?>" class="tile industries__tile">
-					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/images/industry-banks-credit-unions.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Credit union staff on headsets, calm and smiling', 'altigen-digital' ); ?>" width="1600" height="894" loading="lazy" decoding="async">
+					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/images/industry-banks-credit-unions.webp' ) ); ?>" alt="<?php esc_attr_e( 'Credit union staff on headsets, calm and smiling', 'altigen-digital' ); ?>" width="1600" height="894" loading="lazy" decoding="async">
 					<span class="industries__shade" aria-hidden="true"></span>
 					<span class="industries__content">
 						<span class="industries__name"><?php esc_html_e( 'Banks & Credit Unions', 'altigen-digital' ); ?></span>
@@ -257,7 +257,7 @@ get_header();
 					</span>
 				</a>
 				<a href="<?php echo esc_url( home_url( '/enterprise/' ) ); ?>" class="tile industries__tile">
-					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/images/industry-enterprise.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Two managers in an everyday office checking a call report on a wall TV while their team works', 'altigen-digital' ); ?>" width="960" height="997" loading="lazy" decoding="async">
+					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/images/industry-enterprise.webp' ) ); ?>" alt="<?php esc_attr_e( 'Two managers in an everyday office checking a call report on a wall TV while their team works', 'altigen-digital' ); ?>" width="960" height="997" loading="lazy" decoding="async">
 					<span class="industries__shade" aria-hidden="true"></span>
 					<span class="industries__content">
 						<span class="industries__name"><?php esc_html_e( 'Enterprise', 'altigen-digital' ); ?></span>
@@ -266,7 +266,7 @@ get_header();
 					</span>
 				</a>
 				<a href="<?php echo esc_url( home_url( '/government/' ) ); ?>" class="tile industries__tile">
-					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/images/industry-government.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Transportation department staff reviewing traffic monitors', 'altigen-digital' ); ?>" width="1600" height="894" loading="lazy" decoding="async">
+					<img class="industries__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/images/industry-government.webp' ) ); ?>" alt="<?php esc_attr_e( 'Transportation department staff reviewing traffic monitors', 'altigen-digital' ); ?>" width="1600" height="894" loading="lazy" decoding="async">
 					<span class="industries__shade" aria-hidden="true"></span>
 					<span class="industries__content">
 						<span class="industries__name"><?php esc_html_e( 'Government', 'altigen-digital' ); ?></span>
@@ -288,7 +288,7 @@ get_header();
 	<section class="story" aria-labelledby="story-title">
 		<div class="story__inner">
 			<figure class="story__figure">
-				<img class="story__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/images/customer-story-first-resource-bank.jpg' ) ); ?>" alt="<?php esc_attr_e( 'First Resource Bank, a community bank in the Pennsylvania Delaware Valley', 'altigen-digital' ); ?>" width="1024" height="683" loading="lazy" decoding="async">
+				<img class="story__img" src="<?php echo esc_url( altigen_digital_asset_url( 'assets/homepage/images/customer-story-first-resource-bank.webp' ) ); ?>" alt="<?php esc_attr_e( 'First Resource Bank, a community bank in the Pennsylvania Delaware Valley', 'altigen-digital' ); ?>" width="1024" height="683" loading="lazy" decoding="async">
 			</figure>
 			<div class="story__body">
 				<h2 id="story-title" class="story__eyebrow"><?php esc_html_e( 'Customer story', 'altigen-digital' ); ?></h2>

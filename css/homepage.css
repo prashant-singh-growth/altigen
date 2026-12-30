@@ -339,7 +339,7 @@
 			var(--color-navy-70) 45%,
 			var(--color-navy-92) 100%
 		),
-		url("../assets/homepage/images/ai-voice-flow-background.jpg") center center / cover no-repeat var(--color-navy);
+		url("../assets/homepage/images/ai-voice-flow-background.webp") center center / cover no-repeat var(--color-navy);
 }
 
 .path__inner {
